@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile and fitness data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "goal": { "type": "string", "enum": ["lose_fat", "gain_muscle", "functional", "mobility", "strength"] },
+        "fitnessLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "weight": { "type": "number" },
+        "height": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Exercise": {
+      "title": "Exercise",
+      "description": "Exercise library entry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "muscles": { "type": "array", "items": { "type": "string" } },
+        "commonErrors": { "type": "array", "items": { "type": "string" } },
+        "variations": { "type": "array", "items": { "type": "string" } },
+        "category": { "type": "string", "enum": ["legs", "chest", "back", "hiit", "functional", "mobility"] }
+      },
+      "required": ["name", "category"]
+    },
+    "Routine": {
+      "title": "Routine Program",
+      "description": "Training program or routine",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "durationWeeks": { "type": "number" },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "category": { "type": "string" },
+        "exercises": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "level"]
+    },
+    "ProgressLog": {
+      "title": "Progress Log",
+      "description": "User progress tracking (weight, measurements, lifts)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["weight", "measurement", "lift"] },
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["userId", "date", "type", "value"]
+    },
+    "CommunityPost": {
+      "title": "Community Post",
+      "description": "Post in the community feed",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "likes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/exercises/{exerciseId}": {
+      "schema": "Exercise",
+      "description": "Global exercise library"
+    },
+    "/routines/{routineId}": {
+      "schema": "Routine",
+      "description": "Available training programs"
+    },
+    "/progress/{logId}": {
+      "schema": "ProgressLog",
+      "description": "User progress logs"
+    },
+    "/community/{postId}": {
+      "schema": "CommunityPost",
+      "description": "Community feed posts"
+    }
+  }
+}
